@@ -545,6 +545,96 @@ class ContactTest extends TestCase
             'fieldsHasValue'   => [],
             'fieldsLabelError' => [],
         ];
+
+        yield 'invalid fields - name too long' => [
+            'params' => [
+                'form-contact-hidden-csrf'      => 'csrf_is_replaced',
+                'form-contact-input-name'       => \str_repeat('a', 256),
+                'form-contact-input-email'      => 'em@ail',
+                'form-contact-textarea-message' => 'message'
+            ],
+            'useCsrfFromSession' => true,
+            'mailCalled'         => 0,
+            'mailText'           => '',
+            'mailSent'           => false,
+            'hasRedirection'     => true,
+            'isFormSuccess'      => false,
+            'flashMessages'      => [
+                'success' => [
+                    'has'     => false,
+                    'message' => '<div class="block__info block__info--success" data-flash-success-for="form-contact">'
+                ],
+                'error' => [
+                    'has'     => true,
+                    'message' => '<div class="block__info block__info--error" data-flash-error-for="form-contact" role="alert">Error, fields are invalid or required</div>'
+                ]
+            ],
+            'fieldsHasError'   => ['name'],
+            'fieldsHasValue'   => ['name', 'email', 'message'],
+            'fieldsLabelError' => [
+                'name' => 'Name is too long (maximum: 255 characters). It has been truncated.'
+            ],
+        ];
+
+        yield 'invalid fields - email too long' => [
+            'params' => [
+                'form-contact-hidden-csrf'      => 'csrf_is_replaced',
+                'form-contact-input-name'       => 'name',
+                'form-contact-input-email'      => 'em@ail' . \str_repeat('a', 249),
+                'form-contact-textarea-message' => '0'
+            ],
+            'useCsrfFromSession' => true,
+            'mailCalled'         => 0,
+            'mailText'           => '',
+            'mailSent'           => false,
+            'hasRedirection'     => true,
+            'isFormSuccess'      => false,
+            'flashMessages'      => [
+                'success' => [
+                    'has'     => false,
+                    'message' => '<div class="block__info block__info--success" data-flash-success-for="form-contact">'
+                ],
+                'error' => [
+                    'has'     => true,
+                    'message' => '<div class="block__info block__info--error" data-flash-error-for="form-contact" role="alert">Error, fields are invalid or required</div>'
+                ]
+            ],
+            'fieldsHasError'   => ['email'],
+            'fieldsHasValue'   => ['name', 'email', 'message'],
+            'fieldsLabelError' => [
+                'email' => 'Email is too long (maximum: 254 characters). It has been truncated.'
+            ],
+        ];
+
+        yield 'invalid fields - message too long' => [
+            'params' => [
+                'form-contact-hidden-csrf'      => 'csrf_is_replaced',
+                'form-contact-input-name'       => 'name',
+                'form-contact-input-email'      => 'em@ail',
+                'form-contact-textarea-message' => \str_repeat('a', 10001),
+            ],
+            'useCsrfFromSession' => true,
+            'mailCalled'         => 0,
+            'mailText'           => '',
+            'mailSent'           => false,
+            'hasRedirection'     => true,
+            'isFormSuccess'      => false,
+            'flashMessages'      => [
+                'success' => [
+                    'has'     => false,
+                    'message' => '<div class="block__info block__info--success" data-flash-success-for="form-contact">'
+                ],
+                'error' => [
+                    'has'     => true,
+                    'message' => '<div class="block__info block__info--error" data-flash-error-for="form-contact" role="alert">Error, fields are invalid or required</div>'
+                ]
+            ],
+            'fieldsHasError'   => ['message'],
+            'fieldsHasValue'   => ['name', 'email', 'message'],
+            'fieldsLabelError' => [
+                'message' => 'Message is too long (maximum: 10,000 characters). It has been truncated.'
+            ],
+        ];
     }
 
     /**
@@ -613,16 +703,19 @@ class ContactTest extends TestCase
 
             if ($field === 'name') {
                 $value = $hasValue ? \mb_trim($params['form-contact-input-name']) : '';
+                $value = \mb_substr($value, 0, 255);
                 $this->doTestHtmlForm($response, '/contact/', $this->getHTMLFieldName($value, $hasError, $labelError));
             }
 
             if ($field === 'email') {
                 $value = $hasValue ? \mb_trim($params['form-contact-input-email']) : '';
+                $value = \mb_substr($value, 0, 254);
                 $this->doTestHtmlForm($response, '/contact/', $this->getHTMLFieldEmail($value, $hasError, $labelError));
             }
 
             if ($field === 'message') {
                 $value = $hasValue ? \mb_trim($params['form-contact-textarea-message']) : '';
+                $value = \mb_substr($value, 0, 10000);
                 $this->doTestHtmlForm($response, '/contact/', $this->getHTMLFieldMessage($value, $hasError, $labelError));
             }
         }
@@ -636,7 +729,7 @@ class ContactTest extends TestCase
         if ($hasError) {
             return <<<HTML
 <div class="form__container form__container--error">
-<input aria-invalid="false" aria-labelledby="form-contact-label-name form-contact-label-name-error" aria-required="true" autocomplete="name" class="form__input form__input--invisible form__input--error" data-form-error-required="Name is required" data-form-has-container data-form-rules="required" id="form-contact-input-name" name="form-contact-input-name" type="text" value="{$v}"/>
+<input aria-invalid="false" aria-labelledby="form-contact-label-name form-contact-label-name-error" aria-required="true" autocomplete="name" class="form__input form__input--invisible form__input--error" data-form-error-max="Name is too long (maximum: 255 characters)" data-form-error-required="Name is required" data-form-has-container data-form-rules="required|max:255" id="form-contact-input-name" maxlength="255" name="form-contact-input-name" type="text" value="{$v}"/>
 <span class="form__feedback form__feedback--error"></span>
 </div>
 <label class="form__label form__label--error" for="form-contact-input-name" id="form-contact-label-name-error">{$labelError}</label>
@@ -645,7 +738,7 @@ HTML;
 
         return <<<HTML
 <div class="form__container">
-<input aria-invalid="false" aria-labelledby="form-contact-label-name" aria-required="true" autocomplete="name" class="form__input form__input--invisible" data-form-error-required="Name is required" data-form-has-container data-form-rules="required" id="form-contact-input-name" name="form-contact-input-name" type="text" value="{$v}"/>
+<input aria-invalid="false" aria-labelledby="form-contact-label-name" aria-required="true" autocomplete="name" class="form__input form__input--invisible" data-form-error-max="Name is too long (maximum: 255 characters)" data-form-error-required="Name is required" data-form-has-container data-form-rules="required|max:255" id="form-contact-input-name" maxlength="255" name="form-contact-input-name" type="text" value="{$v}"/>
 <span class="form__feedback"></span>
 </div>
 HTML;
@@ -659,7 +752,7 @@ HTML;
         if ($hasError) {
             return <<<HTML
 <div class="form__container form__container--error">
-<input aria-invalid="false" aria-labelledby="form-contact-label-email form-contact-label-email-error" aria-required="true" autocomplete="email" class="form__input form__input--invisible form__input--error" data-form-error-email="Email is invalid" data-form-has-container data-form-rules="email" id="form-contact-input-email" name="form-contact-input-email" type="text" value="{$v}"/>
+<input aria-invalid="false" aria-labelledby="form-contact-label-email form-contact-label-email-error" aria-required="true" autocomplete="email" class="form__input form__input--invisible form__input--error" data-form-error-email="Email is invalid" data-form-error-max="Email is too long (maximum: 254 characters)" data-form-has-container data-form-rules="email|max:254" id="form-contact-input-email" maxlength="254" name="form-contact-input-email" type="text" value="{$v}"/>
 <span class="form__feedback form__feedback--error"></span>
 </div>
 <label class="form__label form__label--error" for="form-contact-input-email" id="form-contact-label-email-error">{$labelError}</label>
@@ -668,7 +761,7 @@ HTML;
 
         return <<<HTML
 <div class="form__container">
-<input aria-invalid="false" aria-labelledby="form-contact-label-email" aria-required="true" autocomplete="email" class="form__input form__input--invisible" data-form-error-email="Email is invalid" data-form-has-container data-form-rules="email" id="form-contact-input-email" name="form-contact-input-email" type="text" value="{$v}"/>
+<input aria-invalid="false" aria-labelledby="form-contact-label-email" aria-required="true" autocomplete="email" class="form__input form__input--invisible" data-form-error-email="Email is invalid" data-form-error-max="Email is too long (maximum: 254 characters)" data-form-has-container data-form-rules="email|max:254" id="form-contact-input-email" maxlength="254" name="form-contact-input-email" type="text" value="{$v}"/>
 <span class="form__feedback"></span>
 </div>
 HTML;
@@ -681,7 +774,7 @@ HTML;
         if ($hasError) {
             return <<<HTML
 <div class="form__container form__container--textarea form__container--error">
-<textarea aria-invalid="false" aria-labelledby="form-contact-label-message form-contact-label-message-error" aria-required="true" class="form__input form__input--textarea form__input--invisible form__input--message form__input--error" data-form-error-required="Message is required" data-form-has-container data-form-rules="required" id="form-contact-textarea-message" name="form-contact-textarea-message">{$v}</textarea>
+<textarea aria-invalid="false" aria-labelledby="form-contact-label-message form-contact-label-message-error" aria-required="true" class="form__input form__input--textarea form__input--invisible form__input--message form__input--error" data-form-error-max="Message is too long (maximum: 10,000 characters)" data-form-error-required="Message is required" data-form-has-container data-form-rules="required|max:10000" id="form-contact-textarea-message" maxlength="10000" name="form-contact-textarea-message">{$v}</textarea>
 <span class="form__feedback form__feedback--error"></span>
 </div>
 <label class="form__label form__label--error" for="form-contact-textarea-message" id="form-contact-label-message-error">{$labelError}</label>
@@ -690,7 +783,7 @@ HTML;
 
         return <<<HTML
 <div class="form__container form__container--textarea">
-<textarea aria-invalid="false" aria-labelledby="form-contact-label-message" aria-required="true" class="form__input form__input--textarea form__input--invisible form__input--message" data-form-error-required="Message is required" data-form-has-container data-form-rules="required" id="form-contact-textarea-message" name="form-contact-textarea-message">{$v}</textarea>
+<textarea aria-invalid="false" aria-labelledby="form-contact-label-message" aria-required="true" class="form__input form__input--textarea form__input--invisible form__input--message" data-form-error-max="Message is too long (maximum: 10,000 characters)" data-form-error-required="Message is required" data-form-has-container data-form-rules="required|max:10000" id="form-contact-textarea-message" maxlength="10000" name="form-contact-textarea-message">{$v}</textarea>
 <span class="form__feedback"></span>
 </div>
 HTML;
