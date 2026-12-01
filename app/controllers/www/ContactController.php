@@ -21,6 +21,12 @@ class ContactController implements MiddlewareInterface
     use FormTrait;
     use TemplateTrait;
 
+    protected const MAX_NAME_LENGTH = 255;
+
+    protected const MAX_EMAIL_LENGTH = 254;
+
+    protected const MAX_MESSAGE_LENGTH = 10000;
+    
     protected array $inputs = [
         'CSRF'     => 'form-contact-hidden-csrf',
         'name'     => 'form-contact-input-name',
@@ -104,6 +110,9 @@ class ContactController implements MiddlewareInterface
         $values['name'] = $params[$this->inputs['name']];
         if ($values['name'] === '') {
             $errors['name'] = 'Name is required';
+        } elseif (\mb_strlen($values['name']) > static::MAX_NAME_LENGTH) {
+            $values['name'] = \mb_substr($values['name'], 0, static::MAX_NAME_LENGTH);
+            $errors['name'] = 'Name is too long (maximum: 255 characters). It has been truncated.';
         }
 
         // email
@@ -111,6 +120,9 @@ class ContactController implements MiddlewareInterface
         $posArobase = \mb_strpos($values['email'], '@');
         if ($values['email'] === '') {
             $errors['email'] = 'Email is required';
+        } elseif (\mb_strlen($values['email']) > static::MAX_EMAIL_LENGTH) {
+            $values['email'] = \mb_substr($values['email'], 0, static::MAX_EMAIL_LENGTH);
+            $errors['email'] = 'Email is too long (maximum: 254 characters). It has been truncated.';
         } elseif (!$posArobase || ($posArobase < 1 || $posArobase === \mb_strlen($values['email']) - 1)) {
             $errors['email'] = 'Email is invalid';
         }
@@ -119,6 +131,9 @@ class ContactController implements MiddlewareInterface
         $values['message'] = $params[$this->inputs['message']];
         if ($values['message'] === '') {
             $errors['message'] = 'Message is required';
+        } elseif (\mb_strlen($values['message']) > static::MAX_MESSAGE_LENGTH) {
+            $values['message'] = \mb_substr($values['message'], 0, static::MAX_MESSAGE_LENGTH);
+            $errors['message'] = 'Message is too long (maximum: 10,000 characters). It has been truncated.';
         }
 
         if (\count($errors) > 0) {
