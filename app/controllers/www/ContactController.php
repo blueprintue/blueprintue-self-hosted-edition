@@ -26,7 +26,7 @@ class ContactController implements MiddlewareInterface
     protected const MAX_EMAIL_LENGTH = 254;
 
     protected const MAX_MESSAGE_LENGTH = 10000;
-    
+
     protected array $inputs = [
         'CSRF'     => 'form-contact-hidden-csrf',
         'name'     => 'form-contact-input-name',
