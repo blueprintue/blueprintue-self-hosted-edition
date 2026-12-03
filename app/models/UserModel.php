@@ -12,6 +12,8 @@ use Rancoud\Model\Model;
 
 class UserModel extends Model
 {
+    protected const string DUMMY_PASSWORD_HASH = '$argon2id$v=19$m=65536,t=4,p=1$VUdEZ3V3VGZldWxJS3U3Zw$I1fOfyBsR9V1whbREreB2iaRnLb2IxVs8c3f6yDJYl4';
+
     public function __construct(Database $database)
     {
         $this->addInternalsCallbacks();
@@ -91,16 +93,17 @@ class UserModel extends Model
         SQL;
         $params = ['username' => $login];
 
-        $rows = $this->database->selectAll($sql, $params);
+        $row = $this->database->selectRow($sql, $params);
 
-        if (empty($rows)) {
+        if (empty($row)) {
+            // Do a fake check to keep same response time.
+            Crypt::verify($password, static::DUMMY_PASSWORD_HASH);
+
             return null;
         }
 
-        foreach ($rows as $row) {
-            if (Crypt::verify($password, $row['password'])) {
-                return (int) $row['id'];
-            }
+        if (Crypt::verify($password, $row['password'])) {
+            return (int) $row['id'];
         }
 
         return null;
