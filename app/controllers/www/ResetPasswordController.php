@@ -60,7 +60,8 @@ class ResetPasswordController implements MiddlewareInterface
             $cleanedParams = $this->treatFormResetPassword($request);
             $this->doProcessResetPassword($cleanedParams);
 
-            return $this->redirect(Application::getRouter()->generateUrl('reset-password') . '?reset_token=' . $request->getQueryParams()['reset_token']);
+            return $this->redirect(Application::getRouter()->generateUrl('reset-password') . '?reset_token=' . $request->getQueryParams()['reset_token'])
+                ->withHeader('Cache-Control', 'no-store, private');
         }
 
         $this->setTemplateProperties();
@@ -80,7 +81,7 @@ class ResetPasswordController implements MiddlewareInterface
         $formResetPassword->setSuccessMessage(Session::getFlash('success-form-reset_password'));
         $this->data += ['form-reset_password' => $formResetPassword];
 
-        return $this->sendPage();
+        return $this->sendPage()->withHeader('Cache-Control', 'no-store, private');
     }
 
     /** @throws \Exception */
