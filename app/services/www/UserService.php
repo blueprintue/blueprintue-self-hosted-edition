@@ -764,8 +764,8 @@ class UserService
 
     /**
      * @throws \Rancoud\Application\ApplicationException
+     * @throws \Rancoud\Database\DatabaseException
      * @throws \Rancoud\Model\ModelException
-     * @throws DatabaseException
      */
     public static function isPasswordMatchForUserID(int $userID, string $password): bool
     {

@@ -104,6 +104,8 @@ class ResetPasswordTest extends TestCase
     public function testResetPasswordGET(): void
     {
         $response = $this->getResponseFromApplication('GET', '/reset-password/', [], ['set' => ['userID' => 1], 'remove' => []]);
+        static::assertSame($response->getHeader('Cache-Control'), ['no-store, private']);
+
         $this->doTestHasResponseWithStatusCode($response, 200);
         $this->doTestHtmlHead($response, [
             'title'       => 'Reset Password | This is a base title',
@@ -122,9 +124,13 @@ class ResetPasswordTest extends TestCase
 HTML);
 
         $response = $this->getResponseFromApplication('GET', '/reset-password/', [], ['set' => [], 'remove' => ['userID']]);
+        static::assertEmpty($response->getHeader('Cache-Control'));
+
         $this->doTestHasResponseWithStatusCode($response, 301);
 
         $response = $this->getResponseFromApplication('GET', '/reset-password/', [], [], [], ['reset_token' => 'lambda']);
+        static::assertSame($response->getHeader('Cache-Control'), ['no-store, private']);
+
         $this->doTestHtmlMain($response, <<<'HTML'
 <div class="block__container block__container--first block__container--last">
 <div class="block__element">
