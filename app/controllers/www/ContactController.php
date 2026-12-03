@@ -21,11 +21,11 @@ class ContactController implements MiddlewareInterface
     use FormTrait;
     use TemplateTrait;
 
-    protected const MAX_NAME_LENGTH = 255;
+    protected const int MAX_NAME_LENGTH = 255;
 
-    protected const MAX_EMAIL_LENGTH = 254;
+    protected const int MAX_EMAIL_LENGTH = 254;
 
-    protected const MAX_MESSAGE_LENGTH = 10000;
+    protected const int MAX_MESSAGE_LENGTH = 10000;
 
     protected array $inputs = [
         'CSRF'     => 'form-contact-hidden-csrf',
