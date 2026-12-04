@@ -121,12 +121,12 @@ class RegisterMiddleware implements MiddlewareInterface
         }
 
         if (\count($errors) > 0) {
+            unset($values['password'], $values['password_confirm']);
+
             Session::setFlash('error-form-register', 'Error(s) on ' . \implode(', ', $errorsForMessage));
             Session::setFlash('form-register-errors', $errors);
             Session::setFlash('form-register-values', $values);
             Session::keepFlash(['error-form-register', 'form-register-errors', 'form-register-values']);
-
-            unset($values['password'], $values['password_confirm']);
 
             return null;
         }
