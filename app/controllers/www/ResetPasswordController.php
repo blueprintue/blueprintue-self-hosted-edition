@@ -140,12 +140,12 @@ class ResetPasswordController implements MiddlewareInterface
         }
 
         if (\count($errors) > 0) {
+            unset($values['password'], $values['password_confirm']);
+
             Session::setFlash('error-form-reset_password', 'Error(s) on ' . \implode(', ', $errorsForMessage));
             Session::setFlash('form-reset_password-errors', $errors);
             Session::setFlash('form-reset_password-values', $values);
             Session::keepFlash(['error-form-reset_password', 'form-reset_password-errors', 'form-reset_password-values']);
-
-            unset($values['password'], $values['password_confirm']);
 
             return null;
         }
