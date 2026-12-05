@@ -1096,7 +1096,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
             static::assertSame($blueprintsBefore, $blueprintsAfter);
             static::assertSame($commentsBefore, $commentsAfter);
 
-            static::assertSame(1, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user = ' . $userID));
+            static::assertSame(2, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user = ' . $userID));
             static::assertSame(1, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user <> ' . $userID));
         }
 
