@@ -735,6 +735,8 @@ class ProfileEditController implements MiddlewareInterface
                 throw new \Exception('error on delete user');
             }
 
+            Session::deleteUserSessionsInDatabase($this->userID);
+
             /* @noinspection NullPointerExceptionInspection */
             Application::getDatabase()->commitTransaction();
 
