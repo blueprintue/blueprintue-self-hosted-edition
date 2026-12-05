@@ -90,6 +90,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -124,6 +125,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -158,6 +160,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -192,6 +195,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -226,6 +230,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -260,6 +265,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -294,6 +300,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -328,6 +335,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -362,6 +370,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -395,6 +404,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -428,6 +438,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -461,6 +472,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -494,6 +506,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -530,6 +543,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -566,6 +580,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -602,6 +617,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -638,6 +654,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -674,6 +691,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -710,6 +728,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -746,6 +765,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -782,6 +802,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -816,6 +837,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -850,6 +872,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -884,6 +907,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -918,6 +942,7 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
                 "REPLACE INTO users_api (`id_user`, `api_key`) VALUES (189, 'ABC')",
                 "REPLACE INTO blueprints (`id`, `id_author`, `slug`, `file_id`, `title`, `current_version`, `created_at`, `published_at`, `exposure`) VALUES (80, 189, 'slug_1', 'file_1', 'title_1', 1, utc_timestamp(), utc_timestamp(), 'public')",
                 "REPLACE INTO comments (`id`, `id_author`, `id_blueprint`, `content`, `created_at`) VALUES (50, 189, 80, 'my comment', utc_timestamp())",
+                "REPLACE INTO sessions (`id`, `id_user`, `last_access`, `content`) VALUES ('1', 189, utc_timestamp(), 'a'), ('2', 50, utc_timestamp(), 'a')",
             ],
             'userID' => 189,
             'params' => [
@@ -1040,6 +1065,9 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
             static::assertNotSame($blueprintsBefore, $blueprintsAfter);
             static::assertNotSame($commentsBefore, $commentsAfter);
 
+            static::assertSame(0, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user = ' . $userID));
+            static::assertSame(1, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user <> ' . $userID));
+
             if ($params['form-delete_profile-select-blueprints_ownership'] === 'give' && ((int) Application::getConfig()->get('ANONYMOUS_ID') !== 0)) {
                 $blueprint = static::$db->selectRow('SELECT * FROM blueprints WHERE id = ' . $blueprintsBefore['id']);
                 static::assertSame(static::$anonymousID, (int) $blueprint['id_author']);
@@ -1067,6 +1095,9 @@ class ProfileEditPOSTDeleteProfileTest extends TestCase
             static::assertSame($userApiBefore, $userApiAfter);
             static::assertSame($blueprintsBefore, $blueprintsAfter);
             static::assertSame($commentsBefore, $commentsAfter);
+
+            static::assertSame(2, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user = ' . $userID));
+            static::assertSame(1, static::$db->count('SELECT COUNT(*) FROM sessions WHERE id_user <> ' . $userID));
         }
 
         // test flash error message
