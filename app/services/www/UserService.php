@@ -55,7 +55,9 @@ class UserService
             $otherUserID = $userModel->getUserIDFromRememberMe($newRememberToken);
         } while ($otherUserID !== null);
 
-        $userModel->update(['remember_token' => $newRememberToken], $userID);
+        $hashNewRememberToken = \hash('sha3-512', $newRememberToken);
+
+        $userModel->update(['remember_token' => $hashNewRememberToken], $userID);
 
         return $newRememberToken;
     }

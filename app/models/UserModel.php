@@ -34,7 +34,7 @@ class UserModel extends Model
             'password_reset_at' => new Field('datetime'),
             'grade'             => new Field('enum:member,admin', ['not_null'], 'member'),
             'avatar'            => new Field('varchar', ['max:255']),
-            'remember_token'    => new Field('char', ['min:255', 'max:255']),
+            'remember_token'    => new Field('char', ['max:255']),
             'created_at'        => new Field('datetime', ['not_null']),
             'confirmed_token'   => new Field('char', ['min:255', 'max:255']),
             'confirmed_sent_at' => new Field('datetime'),
@@ -302,12 +302,14 @@ class UserModel extends Model
     /** @throws \Rancoud\Database\DatabaseException */
     public function getUserIDFromRememberMe(string $rememberToken): ?int
     {
+        $hashRememberToken = \hash('sha3-512', $rememberToken);
+
         $sql = <<<'SQL'
             SELECT id
             FROM users
             WHERE remember_token = :remember_token;
         SQL;
-        $params = ['remember_token' => $rememberToken];
+        $params = ['remember_token' => $hashRememberToken];
 
         $userID = (int) $this->database->selectVar($sql, $params);
 
