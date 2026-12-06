@@ -43,7 +43,7 @@ class LoginWithRememberTest extends TestCase
             'slug'              => 'user_5',
             'email'             => 'user_5@example.com',
             'grade'             => 'member',
-            'remember_token'    => 'XDYtGT691XiPWiUZSUGCt21zWF7svbnEbmqjrxDmdP1Wqs3fkIEuSu98iwSJcddVH8shXtaznY5UNbZlF8Qbyp6m4vxbKlY7GWBLL8V9wAPd4xr0yHfnlZokaPMKfJY3nQkrgHq3xxUkARPe8NhxgaHPpWw8F99rtSn9Tpalf0QiKIwsOG9T0S7ssNUtOENB1lPal2jW4kuqdnAS7Jvy19bYeJasy7koLOyrCo6aqt6UfuSgLI6ClhNVsAtKkm0',
+            'remember_token'    => \hash('sha3-512', 'XDYtGT691XiPWiUZSUGCt21zWF7svbnEbmqjrxDmdP1Wqs3fkIEuSu98iwSJcddVH8shXtaznY5UNbZlF8Qbyp6m4vxbKlY7GWBLL8V9wAPd4xr0yHfnlZokaPMKfJY3nQkrgHq3xxUkARPe8NhxgaHPpWw8F99rtSn9Tpalf0QiKIwsOG9T0S7ssNUtOENB1lPal2jW4kuqdnAS7Jvy19bYeJasy7koLOyrCo6aqt6UfuSgLI6ClhNVsAtKkm0'),
             'confirmed_sent_at' => \gmdate('Y-m-d H:i:s'),
             'confirmed_at'      => \gmdate('Y-m-d H:i:s'),
         ];
@@ -88,17 +88,18 @@ class LoginWithRememberTest extends TestCase
     public function testLoginGETLoginWithRemember(string $rememberToken, array $bodyContains, array $bodyNotContains): void
     {
         $validRememberToken = 'XDYtGT691XiPWiUZSUGCt21zWF7svbnEbmqjrxDmdP1Wqs3fkIEuSu98iwSJcddVH8shXtaznY5UNbZlF8Qbyp6m4vxbKlY7GWBLL8V9wAPd4xr0yHfnlZokaPMKfJY3nQkrgHq3xxUkARPe8NhxgaHPpWw8F99rtSn9Tpalf0QiKIwsOG9T0S7ssNUtOENB1lPal2jW4kuqdnAS7Jvy19bYeJasy7koLOyrCo6aqt6UfuSgLI6ClhNVsAtKkm0';
+        $hashValidRememberToken = \hash('sha3-512', $validRememberToken);
 
         $response = $this->getResponseFromApplication('GET', '/', [], [], ['remember_token' => $rememberToken]);
         if ($validRememberToken !== $rememberToken) {
             $this->doTestHasResponseWithStatusCode($response, 200);
-            static::assertSame($validRememberToken, static::$db->selectVar('SELECT remember_token FROM users WHERE id = 5'));
+            static::assertSame($hashValidRememberToken, static::$db->selectVar('SELECT remember_token FROM users WHERE id = 5'));
 
             static::assertNull(static::$db->selectVar('SELECT last_login_at FROM users WHERE id = 5'));
         } else {
-            $newRememberToken = static::$db->selectVar('SELECT remember_token FROM users WHERE id = 5');
-            static::assertNotSame($validRememberToken, $newRememberToken);
-            static::assertNotNull($newRememberToken);
+            $hashNewRememberToken = static::$db->selectVar('SELECT remember_token FROM users WHERE id = 5');
+            static::assertNotSame($hashValidRememberToken, $hashNewRememberToken);
+            static::assertNotNull($hashNewRememberToken);
             $this->doTestHasResponseWithStatusCode($response, 301);
 
             $response = $this->getResponseFromApplication('GET', '/', [], [], ['remember_token' => $rememberToken]);
