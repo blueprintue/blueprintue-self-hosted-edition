@@ -615,6 +615,8 @@ class ProfileEditController implements MiddlewareInterface
 
         UserService::deleteRememberToken($this->userID);
 
+        UserService::deleteResetPasswordRequest($this->userID);
+
         (new LoginMiddleware())->login($this->userID);
 
         Session::setFlash('success-form-change_password', 'Your new password has been saved');
