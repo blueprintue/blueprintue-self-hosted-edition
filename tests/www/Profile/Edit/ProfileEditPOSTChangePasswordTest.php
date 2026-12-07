@@ -33,8 +33,8 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
 
         // user generation
         $sql = <<<'SQL'
-            INSERT INTO `users` (`id`, `username`, `password`, `slug`, `email`, `grade`, `created_at`, `avatar`, `remember_token`)
-                VALUES (:id, :username, :hash, :slug, :email, :grade, UTC_TIMESTAMP(), :avatar, :remember_token);
+            INSERT INTO `users` (`id`, `username`, `password`, `slug`, `email`, `grade`, `created_at`, `avatar`, `remember_token`, `password_reset`, `password_reset_at`)
+                VALUES (:id, :username, :hash, :slug, :email, :grade, UTC_TIMESTAMP(), :avatar, :remember_token, :password_reset, UTC_TIMESTAMP());
         SQL;
 
         $userParams = [
@@ -45,7 +45,8 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
             'email'          => 'user_189@example.com',
             'grade'          => 'member',
             'avatar'         => null,
-            'remember_token' => 'foo'
+            'remember_token' => 'foo',
+            'password_reset' => 'aze'
         ];
         static::$db->insert($sql, $userParams);
 
@@ -57,7 +58,8 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
             'email'          => null,
             'grade'          => 'member',
             'avatar'         => 'formage.jpg',
-            'remember_token' => 'bar'
+            'remember_token' => 'bar',
+            'password_reset' => 'rty'
         ];
         static::$db->insert($sql, $userParams);
 
@@ -69,7 +71,8 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
             'email'          => 'user_199@example.com',
             'grade'          => 'member',
             'avatar'         => 'mem\"><script>alert(1)</script>fromage.jpg',
-            'remember_token' => 'qwerty'
+            'remember_token' => 'qwerty',
+            'password_reset' => 'uio'
         ];
         static::$db->insert($sql, $userParams);
 
@@ -101,7 +104,7 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
     {
         yield 'edit OK' => [
             'sqlQueries' => [
-                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "', remember_token = 'foo' WHERE id = 189",
+                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "', remember_token = 'foo', password_reset = 'aze', password_reset_at = UTC_TIMESTAMP() WHERE id = 189",
                 <<<'SQL'
                 REPLACE INTO `sessions` (`id`, `id_user`, `last_access`, `content`) VALUES
                     ('session_id_1', 189, UTC_TIMESTAMP(), 'foo'),
@@ -140,7 +143,7 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
 
         yield 'edit OK - xss' => [
             'sqlQueries' => [
-                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "', remember_token = 'foo' WHERE id = 189",
+                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "', remember_token = 'foo', password_reset = 'aze', password_reset_at = UTC_TIMESTAMP() WHERE id = 189",
                 <<<'SQL'
                 REPLACE INTO `sessions` (`id`, `id_user`, `last_access`, `content`) VALUES
                     ('session_id_1', 189, UTC_TIMESTAMP(), 'foo'),
@@ -735,7 +738,7 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
 
         yield 'invalid current_password' => [
             'sqlQueries' => [
-                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "' WHERE id = 189",
+                "UPDATE users SET password = '" . Crypt::hash('password_user_189') . "', password_reset = 'aze', password_reset_at = UTC_TIMESTAMP() WHERE id = 189",
             ],
             'userID'     => 189,
             'params'     => [
@@ -813,6 +816,8 @@ class ProfileEditPOSTChangePasswordTest extends TestCase
         if ($isFormSuccess) {
             static::assertNotSame($userBefore, $userAfter);
             static::assertNull($userAfter['remember_token']);
+            static::assertNull($userAfter['password_reset']);
+            static::assertNull($userAfter['password_reset_at']);
             static::assertTrue(Crypt::verify($params['form-change_password-input-new_password'], $userAfter['password']));
             static::assertSame(1, static::$db->count('SELECT COUNT(id) FROM sessions WHERE id_user = 189'));
             static::assertSame(0, static::$db->count("SELECT COUNT(id) FROM sessions WHERE id_user = 189 AND content = 'foo'"));

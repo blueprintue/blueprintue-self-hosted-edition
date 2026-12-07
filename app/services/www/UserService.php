@@ -774,4 +774,14 @@ class UserService
         return (new UserModel(Application::getDatabase()))
             ->isPasswordMatchForUserID($userID, $password);
     }
+
+    /**
+     * @throws \Rancoud\Application\ApplicationException
+     * @throws \Rancoud\Model\ModelException
+     */
+    public static function deleteResetPasswordRequest(int $userID): void
+    {
+        (new UserModel(Application::getDatabase()))
+            ->update(['password_reset' => null, 'password_reset_at' => null], $userID);
+    }
 }
