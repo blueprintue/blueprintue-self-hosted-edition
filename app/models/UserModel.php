@@ -307,7 +307,8 @@ class UserModel extends Model
         $sql = <<<'SQL'
             SELECT id
             FROM users
-            WHERE remember_token = :remember_token;
+            WHERE remember_token = :remember_token
+                AND last_login_at >= (UTC_TIMESTAMP() - INTERVAL 30 DAY);
         SQL;
         $params = ['remember_token' => $hashRememberToken];
 
