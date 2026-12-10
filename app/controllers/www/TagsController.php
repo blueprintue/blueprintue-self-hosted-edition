@@ -47,9 +47,9 @@ class TagsController implements MiddlewareInterface
 
         $tagsPresentation = [];
         $tags = TagService::getAllTags();
-        $tagIDsAvailable = BlueprintService::getTagsFromPublicBlueprints(Session::get('userID'));
+        $tagIDsAvailable = \array_fill_keys(BlueprintService::getTagsFromPublicBlueprints(Session::get('userID')), true);
         foreach ($tags as $tag) {
-            if (!\in_array($tag['id'], $tagIDsAvailable, true)) {
+            if (!isset($tagIDsAvailable[$tag['id']])) {
                 continue;
             }
 
