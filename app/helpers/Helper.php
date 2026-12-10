@@ -143,7 +143,7 @@ class Helper
 
     public static function getCurrentUEVersion(): string
     {
-        return '5.8';
+        return '5.9';
     }
 
     /**
