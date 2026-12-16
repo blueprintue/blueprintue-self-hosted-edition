@@ -30,13 +30,13 @@ class UserModel extends Model
             'password'          => new Field('varchar'),
             'slug'              => new Field('varchar', ['max:100', 'not_null']),
             'email'             => new Field('varchar', ['max:100', 'email']),
-            'password_reset'    => new Field('varchar', ['max:255']),
+            'password_reset'    => new Field('varchar', ['max:128']),
             'password_reset_at' => new Field('datetime'),
             'grade'             => new Field('enum:member,admin', ['not_null'], 'member'),
             'avatar'            => new Field('varchar', ['max:255']),
-            'remember_token'    => new Field('char', ['min:128', 'max:128']),
+            'remember_token'    => new Field('char', ['max:128']),
             'created_at'        => new Field('datetime', ['not_null']),
-            'confirmed_token'   => new Field('char', ['min:128', 'max:128']),
+            'confirmed_token'   => new Field('char', ['max:128']),
             'confirmed_sent_at' => new Field('datetime'),
             'confirmed_at'      => new Field('datetime'),
             'last_login_at'     => new Field('datetime')
@@ -345,6 +345,8 @@ class UserModel extends Model
     /** @throws \Rancoud\Database\DatabaseException */
     public function findUserIDFromEmailAndToken(string $email, string $token): ?int
     {
+        $hashToken = \hash('sha3-512', $token);
+
         $sql = <<<'SQL'
             SELECT id
             FROM users
@@ -352,7 +354,7 @@ class UserModel extends Model
               AND password_reset = :token
               AND password_reset_at >= (UTC_TIMESTAMP() - INTERVAL 1 HOUR);
         SQL;
-        $params = ['email' => $email, 'token' => $token];
+        $params = ['email' => $email, 'token' => $hashToken];
 
         $userID = (int) $this->database->selectVar($sql, $params);
 
@@ -366,6 +368,8 @@ class UserModel extends Model
     /** @throws \Rancoud\Database\DatabaseException */
     public function findUserIDWithConfirmedToken(string $confirmedToken): ?int
     {
+        $hashConfirmedToken = \hash('sha3-512', $confirmedToken);
+
         $sql = <<<'SQL'
             SELECT id
             FROM users
@@ -373,7 +377,7 @@ class UserModel extends Model
               AND confirmed_at IS NULL
               AND confirmed_sent_at >= (UTC_TIMESTAMP() - INTERVAL 1 HOUR);
         SQL;
-        $params = ['confirmed_token' => \hash('sha3-512', $confirmedToken)];
+        $params = ['confirmed_token' => $hashConfirmedToken];
 
         $userID = (int) $this->database->selectVar($sql, $params);
 

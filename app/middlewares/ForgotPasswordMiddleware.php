@@ -186,7 +186,7 @@ class ForgotPasswordMiddleware implements MiddlewareInterface
 
         // only use for phpunit
         if (\function_exists('\tests\isPHPUnit')) {
-            return \tests\www\ForgotPassword\ForgotPasswordTest::mailForPHPUnit($email, $subject, $html, $text, Application::getDatabase());
+            return \tests\www\ForgotPassword\ForgotPasswordTest::mailForPHPUnit($email, $subject, $html, $text, $token);
         }
 
         // @codeCoverageIgnoreStart
