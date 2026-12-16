@@ -622,7 +622,7 @@ class UserService
 
         $isSent = static::sendConfirmAccountEmail($user['email'], $token, $from, $user['username']);
         if ($isSent) {
-            $userModel->update(['confirmed_token' => $token, 'confirmed_sent_at' => Helper::getNowUTCFormatted()], $userID);
+            $userModel->update(['confirmed_token' => \hash('sha3-512', $token), 'confirmed_sent_at' => Helper::getNowUTCFormatted()], $userID);
         }
 
         return $isSent;
