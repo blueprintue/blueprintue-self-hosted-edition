@@ -34,9 +34,9 @@ class UserModel extends Model
             'password_reset_at' => new Field('datetime'),
             'grade'             => new Field('enum:member,admin', ['not_null'], 'member'),
             'avatar'            => new Field('varchar', ['max:255']),
-            'remember_token'    => new Field('char', ['max:255']),
+            'remember_token'    => new Field('char', ['min:128', 'max:128']),
             'created_at'        => new Field('datetime', ['not_null']),
-            'confirmed_token'   => new Field('char', ['min:255', 'max:255']),
+            'confirmed_token'   => new Field('char', ['min:128', 'max:128']),
             'confirmed_sent_at' => new Field('datetime'),
             'confirmed_at'      => new Field('datetime'),
             'last_login_at'     => new Field('datetime')
@@ -373,7 +373,7 @@ class UserModel extends Model
               AND confirmed_at IS NULL
               AND confirmed_sent_at >= (UTC_TIMESTAMP() - INTERVAL 1 HOUR);
         SQL;
-        $params = ['confirmed_token' => $confirmedToken];
+        $params = ['confirmed_token' => \hash('sha3-512', $confirmedToken)];
 
         $userID = (int) $this->database->selectVar($sql, $params);
 
