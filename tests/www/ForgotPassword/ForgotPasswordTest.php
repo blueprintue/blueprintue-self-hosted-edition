@@ -11,7 +11,6 @@ use PHPUnit\Framework\TestCase;
 use Rancoud\Application\ApplicationException;
 use Rancoud\Crypt\Crypt;
 use Rancoud\Crypt\CryptException;
-use Rancoud\Database\Database;
 use Rancoud\Database\DatabaseException;
 use Rancoud\Environment\EnvironmentException;
 use Rancoud\Router\RouterException;
@@ -567,12 +566,11 @@ HTML;
     }
 
     /** @throws DatabaseException */
-    public static function mailForPHPUnit(string $to, string $subject, string $html, string $text, Database $db): bool
+    public static function mailForPHPUnit(string $to, string $subject, string $html, string $text, string $token): bool
     {
         ++$_SESSION['phpunit_mail_called'];
 
         if ($_SESSION['phpunit_mail_html'] !== '') {
-            $token = (string) $db->selectVar('SELECT password_reset FROM users WHERE id = 20');
             $_SESSION['phpunit_mail_html'] = \str_replace('{{TOKEN}}', $token, $_SESSION['phpunit_mail_html']);
             $_SESSION['phpunit_mail_text'] = \str_replace('{{TOKEN}}', $token, $_SESSION['phpunit_mail_text']);
         }

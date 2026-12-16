@@ -457,8 +457,10 @@ class UserService
         }
 
         $now = Helper::getNowUTCFormatted();
-        $token = Helper::getRandomString(128);
-        $userModel->update(['password_reset' => $token, 'password_reset_at' => $now], $user['id']);
+        $token = Helper::getRandomString(255);
+        $hashToken = \hash('sha3-512', $token);
+
+        $userModel->update(['password_reset' => $hashToken, 'password_reset_at' => $now], $user['id']);
 
         return [$token, true, $user['username']];
     }
@@ -619,10 +621,11 @@ class UserService
         }
 
         $token = Helper::getRandomString(255);
+        $hashToken = \hash('sha3-512', $token);
 
         $isSent = static::sendConfirmAccountEmail($user['email'], $token, $from, $user['username']);
         if ($isSent) {
-            $userModel->update(['confirmed_token' => \hash('sha3-512', $token), 'confirmed_sent_at' => Helper::getNowUTCFormatted()], $userID);
+            $userModel->update(['confirmed_token' => $hashToken, 'confirmed_sent_at' => Helper::getNowUTCFormatted()], $userID);
         }
 
         return $isSent;
