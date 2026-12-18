@@ -130,11 +130,17 @@ class ProfileController implements MiddlewareInterface
         $page = 1;
         $queryParams = $request->getQueryParams();
         if (isset($queryParams['page'])) {
-            $queryParams['page'] = (int) $queryParams['page'];
-            if ($queryParams['page'] > 0) {
-                $page = $queryParams['page'];
+            $page = \max(1, (int) $queryParams['page']);
+            $maxPage = \max(1, (int) \ceil($counters['blueprints'] / $this->countBlueprintsPerPage));
+
+            if ($page > $maxPage) {
+                $this->data += ['blueprints' => null];
+                $this->data += ['page' => $page];
+
+                return;
             }
         }
+
         $blueprints = BlueprintService::getForProfile($userInfos['id_user'], Session::get('userID'), $page, $this->countBlueprintsPerPage);
         if ($blueprints['count'] > 0) {
             $users = UserService::getInfosFromIdAuthorIndex($blueprints['rows']);
