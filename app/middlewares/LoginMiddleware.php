@@ -106,7 +106,7 @@ class LoginMiddleware implements MiddlewareInterface
         $rateLimitLoginIPWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_IP_WINDOW_SECONDS', 60);
         $rateLimitLoginIPMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_IP_MAX_ATTEMPTS', 3);
 
-        if (Helper::isAboveRateLimit($ip, 'post-login', $rateLimitLoginIPWindowSeconds, $rateLimitLoginIPMaxAttempts)) {
+        if (Helper::isRateLimited($ip, 'post-login', $rateLimitLoginIPWindowSeconds, $rateLimitLoginIPMaxAttempts)) {
             Session::setFlash('error-form-login', 'Error, could not login due to rate limit specific to your IP address.');
             Session::keepFlash(['error-form-login']);
 
@@ -116,7 +116,7 @@ class LoginMiddleware implements MiddlewareInterface
         $rateLimitLoginErrorAccountWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_ERROR_ACCOUNT_WINDOW_SECONDS', 900);
         $rateLimitLoginErrorAccountMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_ERROR_ACCOUNT_MAX_ATTEMPTS', 3);
 
-        if (Helper::isAboveRateLimit(\mb_strtolower($params['username']), 'post-login-error-account', $rateLimitLoginErrorAccountWindowSeconds, $rateLimitLoginErrorAccountMaxAttempts)) {
+        if (Helper::isRateLimited(\mb_strtolower($params['username']), 'post-login-error-account', $rateLimitLoginErrorAccountWindowSeconds, $rateLimitLoginErrorAccountMaxAttempts)) {
             Session::setFlash('error-form-login', 'Error, too many attempts.');
             Session::keepFlash(['error-form-login']);
 
@@ -126,7 +126,7 @@ class LoginMiddleware implements MiddlewareInterface
         $rateLimitLoginErrorIPWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_ERROR_IP_WINDOW_SECONDS', 300);
         $rateLimitLoginErrorIPMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_ERROR_IP_MAX_ATTEMPTS', 5);
 
-        if (Helper::isAboveRateLimit($ip, 'post-login-error', $rateLimitLoginErrorIPWindowSeconds, $rateLimitLoginErrorIPMaxAttempts)) {
+        if (Helper::isRateLimited($ip, 'post-login-error', $rateLimitLoginErrorIPWindowSeconds, $rateLimitLoginErrorIPMaxAttempts)) {
             Session::setFlash('error-form-login', 'Error, too many attempts.');
             Session::keepFlash(['error-form-login']);
 
@@ -136,7 +136,7 @@ class LoginMiddleware implements MiddlewareInterface
         $rateLimitLoginGlobalWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_GLOBAL_WINDOW_SECONDS', 60);
         $rateLimitLoginGlobalMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_LOGIN_GLOBAL_MAX_ATTEMPTS', 30);
 
-        if (Helper::isAboveRateLimit('global', 'post-login', $rateLimitLoginGlobalWindowSeconds, $rateLimitLoginGlobalMaxAttempts)) {
+        if (Helper::isRateLimited('global', 'post-login', $rateLimitLoginGlobalWindowSeconds, $rateLimitLoginGlobalMaxAttempts)) {
             Session::setFlash('error-form-login', 'Error, could not login due to rate limit specific to the website.');
             Session::keepFlash(['error-form-login']);
 

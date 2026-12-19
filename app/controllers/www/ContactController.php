@@ -159,7 +159,7 @@ class ContactController implements MiddlewareInterface
         $rateLimitContactIPWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_CONTACT_IP_WINDOW_SECONDS', 1800);
         $rateLimitContactIPMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_CONTACT_IP_MAX_ATTEMPTS', 1);
 
-        if (Helper::isAboveRateLimit($ip, 'post-contact', $rateLimitContactIPWindowSeconds, $rateLimitContactIPMaxAttempts)) {
+        if (Helper::isRateLimitedOrRecordAttempt($ip, 'post-contact', $rateLimitContactIPWindowSeconds, $rateLimitContactIPMaxAttempts)) {
             $this->setAndKeepInfos('error-form-contact', 'Error, could not send mail due to rate limit specific to your IP address.');
 
             return;
@@ -168,7 +168,7 @@ class ContactController implements MiddlewareInterface
         $rateLimitContactGlobalWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_CONTACT_GLOBAL_WINDOW_SECONDS', 1800);
         $rateLimitContactGlobalMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_CONTACT_GLOBAL_MAX_ATTEMPTS', 10);
 
-        if (Helper::isAboveRateLimit('global', 'post-contact', $rateLimitContactGlobalWindowSeconds, $rateLimitContactGlobalMaxAttempts)) {
+        if (Helper::isRateLimitedOrRecordAttempt('global', 'post-contact', $rateLimitContactGlobalWindowSeconds, $rateLimitContactGlobalMaxAttempts)) {
             $this->setAndKeepInfos('error-form-contact', 'Error, could not send mail due to rate limit specific to the website.');
 
             return;
@@ -192,9 +192,6 @@ class ContactController implements MiddlewareInterface
         if (\function_exists('\tests\isPHPUnit')) {
             if (\tests\www\Contact\ContactTest::mailForPHPUnit($to, $subject, $emailMessage)) {
                 $this->setAndKeepInfos('success-form-contact', 'Message sent successfully');
-
-                Helper::saveActionForRateLimit($ip, 'post-contact');
-                Helper::saveActionForRateLimit('global', 'post-contact');
             } else {
                 $this->setAndKeepInfos('error-form-contact', 'Error, could not sent message, try later');
             }
@@ -211,9 +208,6 @@ class ContactController implements MiddlewareInterface
 
         if ($mailer->send($to)) {
             $this->setAndKeepInfos('success-form-contact', 'Message sent successfully');
-
-            Helper::saveActionForRateLimit($ip, 'post-contact');
-            Helper::saveActionForRateLimit('global', 'post-contact');
         } else {
             $this->setAndKeepInfos('error-form-contact', 'Error, could not sent message, try later');
         }

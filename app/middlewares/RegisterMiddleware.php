@@ -152,7 +152,7 @@ class RegisterMiddleware implements MiddlewareInterface
         $rateLimitRegisterIPWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_REGISTER_IP_WINDOW_SECONDS', 1800);
         $rateLimitRegisterIPMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_REGISTER_IP_MAX_ATTEMPTS', 1);
 
-        if (Helper::isAboveRateLimit($ip, 'post-register', $rateLimitRegisterIPWindowSeconds, $rateLimitRegisterIPMaxAttempts)) {
+        if (Helper::isRateLimitedOrRecordAttempt($ip, 'post-register', $rateLimitRegisterIPWindowSeconds, $rateLimitRegisterIPMaxAttempts)) {
             Session::setFlash('error-form-register', 'Error, could not create account due to rate limit specific to your IP address.');
             Session::keepFlash(['error-form-register']);
 
@@ -162,7 +162,7 @@ class RegisterMiddleware implements MiddlewareInterface
         $rateLimitRegisterGlobalWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_REGISTER_GLOBAL_WINDOW_SECONDS', 1800);
         $rateLimitRegisterGlobalMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_REGISTER_GLOBAL_MAX_ATTEMPTS', 10);
 
-        if (Helper::isAboveRateLimit('global', 'post-register', $rateLimitRegisterGlobalWindowSeconds, $rateLimitRegisterGlobalMaxAttempts)) {
+        if (Helper::isRateLimitedOrRecordAttempt('global', 'post-register', $rateLimitRegisterGlobalWindowSeconds, $rateLimitRegisterGlobalMaxAttempts)) {
             Session::setFlash('error-form-register', 'Error, could not create account due to rate limit specific to the website.');
             Session::keepFlash(['error-form-register']);
 
@@ -194,9 +194,6 @@ class RegisterMiddleware implements MiddlewareInterface
 
                 throw new \Exception('Error, could not create account (' . $errorCode . ')');
             }
-
-            Helper::saveActionForRateLimit($ip, 'post-register');
-            Helper::saveActionForRateLimit('global', 'post-register');
         } catch (\Exception) {
             $forceRollback = true;
             unset($params['password'], $params['password_confirm']);
