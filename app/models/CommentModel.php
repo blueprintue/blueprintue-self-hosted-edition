@@ -93,14 +93,14 @@ class CommentModel extends Model
     }
 
     /** @throws \Rancoud\Database\DatabaseException */
-    public function isCommentBelongToAuthor(int $commentID, int $userID): bool
+    public function isCommentBelongToAuthorAndBlueprint(int $commentID, int $userID, int $blueprintID): bool
     {
         $sql = <<<'SQL'
             SELECT COUNT(id)
             FROM comments
-            WHERE id = :commentID AND id_author = :authorID;
+            WHERE id = :commentID AND id_author = :authorID AND id_blueprint = :blueprintID;
         SQL;
-        $params = ['commentID' => $commentID, 'authorID' => $userID];
+        $params = ['commentID' => $commentID, 'authorID' => $userID, 'blueprintID' => $blueprintID];
 
         return $this->database->count($sql, $params) === 1;
     }

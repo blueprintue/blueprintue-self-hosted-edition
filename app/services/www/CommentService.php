@@ -97,9 +97,9 @@ class CommentService
      * @throws \Rancoud\Application\ApplicationException
      * @throws \Rancoud\Database\DatabaseException
      */
-    public static function isCommentBelongToAuthor(int $commentID, int $userID): bool
+    public static function isCommentBelongToAuthorAndBlueprint(int $commentID, int $userID, int $blueprintID): bool
     {
         return (new CommentModel(Application::getDatabase()))
-            ->isCommentBelongToAuthor($commentID, $userID);
+            ->isCommentBelongToAuthorAndBlueprint($commentID, $userID, $blueprintID);
     }
 }
