@@ -317,7 +317,7 @@ class Helper
         return (new \DateTimeImmutable($date, new \DateTimeZone($timezone)))->format($format);
     }
 
-    public static function isAboveRateLimit(string $identifier, string $action, int $scopeTimeInSeconds, int $maxAttempts): bool
+    public static function isRateLimited(string $identifier, string $action, int $scopeTimeInSeconds, int $maxAttempts): bool
     {
         if (Application::getConfig()->get('RATE_LIMIT_DISABLE', false)) {
             return false;
@@ -329,15 +329,64 @@ class Helper
         }
 
         $sql = <<<'SQL'
-        SELECT COUNT(`id`) FROM `rate_limit`
-        WHERE `id` = :id AND (:time - `time`) < :scope ORDER BY `time` DESC LIMIT 1
+            SELECT COUNT(*) FROM `rate_limit`
+            WHERE `id` = :id AND `time` > :threshold
         SQL;
 
         $id = \hash('sha512', $identifier . '|' . Application::getConfig()->get('RATE_LIMIT_SALT', '') . '|' . $action);
 
-        $counter = $rateLimitDB->count($sql, ['id' => $id, 'time' => \time(), 'scope' => $scopeTimeInSeconds]);
+        $counter = $rateLimitDB->count($sql, ['id' => $id, 'threshold' => \time() - $scopeTimeInSeconds]);
 
         return $counter !== null && $counter >= $maxAttempts;
+    }
+
+    public static function isRateLimitedOrRecordAttempt(string $identifier, string $action, int $scopeTimeInSeconds, int $maxAttempts): bool
+    {
+        if (Application::getConfig()->get('RATE_LIMIT_DISABLE', false)) {
+            return false;
+        }
+
+        $rateLimitDB = Application::getFromBag('rate_limit');
+        if (!\is_a($rateLimitDB, Database::class)) {
+            return false;
+        }
+
+        $sql = <<<'SQL'
+            SELECT COUNT(*) FROM `rate_limit`
+            WHERE `id` = :id AND `time` > :threshold
+        SQL;
+
+        $id = \hash('sha512', $identifier . '|' . Application::getConfig()->get('RATE_LIMIT_SALT', '') . '|' . $action);
+
+        try {
+            $rateLimitDB->exec('BEGIN IMMEDIATE');
+        } catch (\Exception) {
+            return true;
+        }
+
+        try {
+            $now = \time();
+            $counter = $rateLimitDB->count($sql, ['id' => $id, 'threshold' => $now - $scopeTimeInSeconds]);
+
+            if ($counter === null || $counter >= $maxAttempts) {
+                $rateLimitDB->exec('COMMIT');
+
+                return true;
+            }
+
+            $insertSQL = <<<'SQL'
+                INSERT INTO `rate_limit`(`id`, `time`)
+                VALUES(:id, :time)
+            SQL;
+            $rateLimitDB->insert($insertSQL, ['id' => $id, 'time' => $now]);
+            $rateLimitDB->exec('COMMIT');
+
+            return false;
+        } catch (\Exception) {
+            $rateLimitDB->exec('ROLLBACK');
+
+            return true;
+        }
     }
 
     /**
@@ -356,8 +405,8 @@ class Helper
         }
 
         $sql = <<<'SQL'
-        INSERT INTO `rate_limit`(`id`, `time`)
-        VALUES(:id, :time)
+            INSERT INTO `rate_limit`(`id`, `time`)
+            VALUES(:id, :time)
         SQL;
 
         $id = \hash('sha512', $identifier . '|' . Application::getConfig()->get('RATE_LIMIT_SALT', '') . '|' . $action);

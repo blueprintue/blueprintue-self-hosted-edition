@@ -48,6 +48,7 @@ class RateLimitMiddleware implements MiddlewareInterface
         ];
 
         $rateLimitDB = new Database(new Configurator($params));
+        $rateLimitDB->exec('PRAGMA busy_timeout = 250');
 
         $sql = <<<'SQL'
         CREATE TABLE IF NOT EXISTS `rate_limit` (
@@ -57,6 +58,7 @@ class RateLimitMiddleware implements MiddlewareInterface
         SQL;
 
         $rateLimitDB->exec($sql);
+        $rateLimitDB->exec('CREATE INDEX IF NOT EXISTS idx_rate_limit_id_time ON `rate_limit` (`id`, `time`)');
 
         Application::setInBag('rate_limit', $rateLimitDB);
     }

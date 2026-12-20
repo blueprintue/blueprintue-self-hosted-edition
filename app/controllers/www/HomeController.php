@@ -173,7 +173,7 @@ class HomeController implements MiddlewareInterface
             $rateLimitCrateBlueprintFromHomeAnonymousIPWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_CREATE_BLUEPRINT_HOME_ANONYMOUS_IP_WINDOW_SECONDS', 1800);
             $rateLimitCrateBlueprintFromHomeAnonymousIPMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_CREATE_BLUEPRINT_HOME_ANONYMOUS_IP_MAX_ATTEMPTS', 3);
 
-            if (Helper::isAboveRateLimit($ip, 'post-home-anonymous', $rateLimitCrateBlueprintFromHomeAnonymousIPWindowSeconds, $rateLimitCrateBlueprintFromHomeAnonymousIPMaxAttempts)) {
+            if (Helper::isRateLimitedOrRecordAttempt($ip, 'post-home-anonymous', $rateLimitCrateBlueprintFromHomeAnonymousIPWindowSeconds, $rateLimitCrateBlueprintFromHomeAnonymousIPMaxAttempts)) {
                 $this->setAndKeepInfos('error-form-add_blueprint', 'Error, could not create anonymous blueprint due to rate limit specific to your IP address.');
 
                 return $this->redirect(Application::getRouter()->generateUrl('home'));
@@ -182,7 +182,7 @@ class HomeController implements MiddlewareInterface
             $rateLimitCrateBlueprintFromHomeAnonymousGlobalWindowSeconds = (int) Application::getConfig()->get('RATE_LIMIT_CREATE_BLUEPRINT_HOME_ANONYMOUS_GLOBAL_WINDOW_SECONDS', 1800);
             $rateLimitCrateBlueprintFromHomeAnonymousGlobalMaxAttempts = (int) Application::getConfig()->get('RATE_LIMIT_CREATE_BLUEPRINT_HOME_ANONYMOUS_GLOBAL_MAX_ATTEMPTS', 15);
 
-            if (Helper::isAboveRateLimit('global', 'post-home-anonymous', $rateLimitCrateBlueprintFromHomeAnonymousGlobalWindowSeconds, $rateLimitCrateBlueprintFromHomeAnonymousGlobalMaxAttempts)) {
+            if (Helper::isRateLimitedOrRecordAttempt('global', 'post-home-anonymous', $rateLimitCrateBlueprintFromHomeAnonymousGlobalWindowSeconds, $rateLimitCrateBlueprintFromHomeAnonymousGlobalMaxAttempts)) {
                 $this->setAndKeepInfos('error-form-add_blueprint', 'Error, could not create anonymous blueprint due to rate limit specific to the website.');
 
                 return $this->redirect(Application::getRouter()->generateUrl('home'));
@@ -236,9 +236,6 @@ class HomeController implements MiddlewareInterface
             } else {
                 /* @noinspection NullPointerExceptionInspection */
                 Application::getDatabase()->completeTransaction();
-
-                Helper::saveActionForRateLimit($ip, 'post-home-anonymous');
-                Helper::saveActionForRateLimit('global', 'post-home-anonymous');
             }
         }
 
