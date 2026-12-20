@@ -733,7 +733,7 @@ class BlueprintController implements MiddlewareInterface
             /* @noinspection NullPointerExceptionInspection */
             Application::getDatabase()->startTransaction();
 
-            if (!CommentService::isCommentBelongToAuthor($params['id'], $this->userID)) {
+            if (!CommentService::isCommentBelongToAuthorAndBlueprint($params['id'], $this->userID, $blueprint['id'])) {
                 Session::setFlash('error-form-edit_comment', 'Error, this comment does not belong to you');
                 Session::setFlash('form-edit_comment-values', $params);
                 Session::setFlash('form-edit_comment-comment_id', $params['id']);
@@ -817,7 +817,7 @@ class BlueprintController implements MiddlewareInterface
             /* @noinspection NullPointerExceptionInspection */
             Application::getDatabase()->startTransaction();
 
-            if (!CommentService::isCommentBelongToAuthor($params['id'], $this->userID)) {
+            if (!CommentService::isCommentBelongToAuthorAndBlueprint($params['id'], $this->userID, $blueprint['id'])) {
                 Session::setFlash('error-form-delete_comment', 'Error, this comment does not belong to you');
                 Session::keepFlash(['error-form-delete_comment']);
 
