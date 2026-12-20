@@ -51,7 +51,15 @@ class BlueprintService
         $subfolder = \mb_strtolower($subfolder);
         $fullpath = $storageFolder . $subfolder . $fileID . '-' . $version . '.txt';
 
-        \file_put_contents($fullpath, $content);
+        $bytesWritten = \file_put_contents($fullpath, $content);
+        if ($bytesWritten !== \strlen($content)) {
+            // @codeCoverageIgnoreStart
+            /*
+             * I don't know how to produce this error
+             */
+            throw new \RuntimeException(\sprintf('Blueprint content was not fully written to "%s"', $fullpath));
+            // @codeCoverageIgnoreEnd
+        }
     }
 
     protected static function createFolder(string $storageFolder, string $subfolder): void
