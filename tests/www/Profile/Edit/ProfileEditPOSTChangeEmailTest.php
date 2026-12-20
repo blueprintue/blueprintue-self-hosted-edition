@@ -35,8 +35,8 @@ class ProfileEditPOSTChangeEmailTest extends TestCase
 
         // user generation
         $sql = <<<'SQL'
-            INSERT INTO `users` (`id`, `username`, `password`, `slug`, `email`, `grade`, `created_at`, `avatar`)
-                VALUES (:id, :username, :hash, :slug, :email, :grade, UTC_TIMESTAMP(), :avatar);
+            INSERT INTO `users` (`id`, `username`, `password`, `slug`, `email`, `grade`, `created_at`, `avatar`, `password_reset`, `password_reset_at`)
+                VALUES (:id, :username, :hash, :slug, :email, :grade, UTC_TIMESTAMP(), :avatar, 'aze', UTC_TIMESTAMP());
         SQL;
 
         $userParams = [
@@ -86,7 +86,7 @@ class ProfileEditPOSTChangeEmailTest extends TestCase
     {
         yield 'edit OK' => [
             'sqlQueries' => [
-                "UPDATE users SET email = 'user_189@example.com' WHERE id = 189"
+                "UPDATE users SET email = 'user_189@example.com', password_reset = 'aze', password_reset_at = '2000-01-01' WHERE id = 189"
             ],
             'userID' => 189,
             'params' => [
@@ -114,7 +114,7 @@ class ProfileEditPOSTChangeEmailTest extends TestCase
 
         yield 'edit OK - no email previously' => [
             'sqlQueries' => [
-                "UPDATE users SET email = 'user_195@example.com' WHERE id = 195"
+                "UPDATE users SET email = 'user_195@example.com', password_reset = 'aze', password_reset_at = '2000-01-01' WHERE id = 195"
             ],
             'userID' => 195,
             'params' => [
@@ -141,7 +141,9 @@ class ProfileEditPOSTChangeEmailTest extends TestCase
         ];
 
         yield 'csrf incorrect' => [
-            'sqlQueries' => [],
+            'sqlQueries' => [
+                "UPDATE users SET password_reset = 'aze', password_reset_at = '2000-01-01' WHERE id = 189"
+            ],
             'userID'     => 189,
             'params'     => [
                 'form-change_email-hidden-csrf'            => 'incorrect_csrf',
@@ -505,8 +507,12 @@ class ProfileEditPOSTChangeEmailTest extends TestCase
         if ($isFormSuccess) {
             static::assertNotSame($userBefore, $userAfter);
             static::assertSame(\mb_trim($params['form-change_email-input-new_email']), $userAfter['email']);
+            static::assertNull($userAfter['password_reset']);
+            static::assertNull($userAfter['password_reset_at']);
         } else {
             static::assertSame($userBefore, $userAfter);
+            static::assertNotNull($userAfter['password_reset']);
+            static::assertNotNull($userAfter['password_reset_at']);
         }
 
         // test flash error message

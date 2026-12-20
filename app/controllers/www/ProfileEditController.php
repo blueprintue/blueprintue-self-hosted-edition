@@ -461,6 +461,8 @@ class ProfileEditController implements MiddlewareInterface
 
         UserService::updateEmail($this->userID, $params['new_email']);
 
+        UserService::deleteResetPasswordRequest($this->userID);
+
         Session::setFlash('success-form-change_email', 'Your new email has been saved');
         Session::keepFlash(['success-form-change_email']);
 
